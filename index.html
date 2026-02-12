@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eyong Site</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:#0b0f1a;
+    font-family:Courier New, monospace;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* 🔵 Futuristic Loader (faster + single color) */
+.loader{
+    position:relative;
+    width:110px;
+    height:110px;
+    margin-bottom:40px;
+}
+
+.loader span{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:4px solid transparent;
+}
+
+.loader span:nth-child(1){
+    border-top:4px solid #00bfff;
+    animation:rotate 1.5s linear infinite;
+}
+
+.loader span:nth-child(2){
+    border-bottom:4px solid #00bfff;
+    animation:rotateReverse 2s linear infinite;
+}
+
+.core{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:#00bfff;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 15px #00bfff,
+               0 0 30px #00bfff;
+}
+
+@keyframes rotate{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+@keyframes rotateReverse{
+    0%{transform:rotate(360deg);}
+    100%{transform:rotate(0deg);}
+}
+
+/* ⌨️ Typewriter text */
+h1{
+    font-size:26px;
+    max-width:90%;
+    word-wrap:break-word;
+    border-right:2px solid #00bfff;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+}
+
+.highlight{
+    color:#00bfff;
+    font-weight:bold;
+    text-shadow:0 0 10px #00bfff;
+}
+
+/* 📱 Mobile adjustment */
+@media (max-width:480px){
+    h1{
+        font-size:22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader" id="loader">
+    <span></span>
+    <span></span>
+    <div class="core"></div>
+</div>
+
+<h1 id="text"></h1>
+
+<script>
+
+let message = "Welcome To Eyong Site";
+let i = 0;
+let speed = 80; // vitesse machine à écrire
+
+// Stop loader after 3 seconds
+setTimeout(()=>{
+    document.getElementById("loader").style.display="none";
+    typeWriter();
+},3000);
+
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        document.getElementById("text").style.width = (i+1) + "ch";
+        i++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+// Redirect after 9 seconds
+setTimeout(()=>{
+    window.location.href="index2.html";
+},9000);
+
+</script>
+
+</body>
+</html>
